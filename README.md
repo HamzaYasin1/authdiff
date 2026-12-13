@@ -1,12 +1,18 @@
-# authdiff
+<p align="center">
+  <img src="https://raw.githubusercontent.com/HamzaYasin1/authdiff/main/assets/logo.png" alt="authdiff" width="420" />
+</p>
 
-**Catch BOLA/IDOR, missing auth, and leaked API fields in 10 seconds by replaying Chrome `.har` files across two users.**
+<p align="center">
+  <strong>Catch BOLA/IDOR, missing auth, and leaked API fields in 10 seconds by replaying Chrome <code>.har</code> files across two users.</strong>
+</p>
 
-[![npm version](https://img.shields.io/npm/v/authdiff?color=cb3837&logo=npm)](https://www.npmjs.com/package/authdiff)
-[![CI](https://github.com/HamzaYasin1/authdiff/actions/workflows/ci.yml/badge.svg)](https://github.com/HamzaYasin1/authdiff/actions/workflows/ci.yml)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](https://www.npmjs.com/package/authdiff?activeTab=dependencies)
-[![Node >=18.17](https://img.shields.io/badge/node-%3E%3D18.17-339933?logo=node.js&logoColor=white)](https://nodejs.org)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/HamzaYasin1/authdiff/blob/main/LICENSE)
+<p align="center">
+  <a href="https://www.npmjs.com/package/authdiff"><img src="https://img.shields.io/npm/v/authdiff?color=cb3837&logo=npm" alt="npm version" /></a>
+  <a href="https://github.com/HamzaYasin1/authdiff/actions/workflows/ci.yml"><img src="https://github.com/HamzaYasin1/authdiff/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://www.npmjs.com/package/authdiff?activeTab=dependencies"><img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="Zero Dependencies" /></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D18.17-339933?logo=node.js&logoColor=white" alt="Node >=18.17" /></a>
+  <a href="https://github.com/HamzaYasin1/authdiff/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT" /></a>
+</p>
 
 ```bash
 # Try it right now against the built-in vulnerable API (zero setup):
