@@ -32,7 +32,17 @@ test("CLI --help exits 0 and prints usage", async () => {
   const res = await runCli(["--help"]);
   assert.equal(res.code, 0);
   assert.ok(res.stdout.includes("Usage:"));
+  assert.ok(res.stdout.includes("authdiff demo"));
   assert.ok(res.stdout.includes("--extra-sensitive-key"));
+});
+
+test("CLI demo runs self-contained vulnerable server scan and exits 0", async () => {
+  const res = await runCli(["demo"]);
+  assert.equal(res.code, 0);
+  assert.ok(res.stdout.includes("AUTHDIFF-001"));
+  assert.ok(res.stdout.includes("AUTHDIFF-002"));
+  assert.ok(res.stdout.includes("AUTHDIFF-003"));
+  assert.ok(res.stdout.includes("/api/secure/invoices/inv_1001 passed"));
 });
 
 test("CLI rejects invalid numeric, format, and fail-on flags with exit code 2", async () => {

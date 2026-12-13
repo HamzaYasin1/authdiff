@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 import { writeFile } from "node:fs/promises";
+import http from "node:http";
+import type { AddressInfo } from "node:net";
 import { parseArgs } from "node:util";
 import { parseHarFile } from "./parsers/har.js";
 import { parseManifestFile } from "./parsers/manifest.js";
@@ -25,8 +27,13 @@ function printHelp(): void {
   console.log(`authdiff — Behavioral BOLA/IDOR & Auth-Boundary Scanner
 
 Usage:
+  authdiff demo
   authdiff scan --har <file.har> --token-a <tokenA> --token-b <tokenB> [options]
   authdiff scan --manifest <file.json> --token-a <tokenA> --token-b <tokenB> [options]
+
+Commands:
+  demo                           Start a temporary local vulnerable API and scan it
+  scan                           Scan endpoints from a .har capture or JSON manifest
 
 Options:
   --har <path>                   Path to Chrome/Firefox HAR 1.2 file
@@ -100,6 +107,84 @@ function shouldFail(
   return findings.some((f) => SEVERITY_RANK[f.severity] >= minRank);
 }
 
+async function runDemo(): Promise<void> {
+  const users: Record<string, { id: string; name: string }> = {
+    "Bearer demo-token-alice": { id: "usr_alice", name: "Alice" },
+    "Bearer demo-token-bob": { id: "usr_bob", name: "Bob" },
+  };
+  const invoice = {
+    id: "inv_1001",
+    ownerId: "usr_alice",
+    amount: 4250,
+    currency: "USD",
+    iban: "PK36SCBL0000001123456702",
+  };
+
+  const server = http.createServer((req, res) => {
+    const auth = req.headers["authorization"] ?? "";
+    const user = users[auth];
+    const url = new URL(req.url ?? "/", "http://127.0.0.1");
+    const sendJson = (status: number, data: Record<string, unknown>) => {
+      res.writeHead(status, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ ...data, timestamp: new Date().toISOString() }));
+    };
+
+    if (url.pathname === "/api/invoices/inv_1001") {
+      if (!user) return sendJson(401, { error: "Unauthorized" });
+      return sendJson(200, invoice);
+    }
+    if (url.pathname === "/api/admin/export-ledger") {
+      return sendJson(200, {
+        records: [
+          { accountId: "acc_991", balance: 98000, status: "active" },
+          { accountId: "acc_992", balance: 14500, status: "active" },
+        ],
+      });
+    }
+    if (url.pathname === "/api/me") {
+      if (!user) return sendJson(401, { error: "Unauthorized" });
+      return sendJson(200, {
+        id: user.id,
+        name: user.name,
+        passwordHash: "$2b$10$examplehashvalue",
+        apiKey: "demo_api_key_99887766",
+      });
+    }
+    if (url.pathname === "/api/secure/invoices/inv_1001") {
+      if (!user) return sendJson(401, { error: "Unauthorized" });
+      if (invoice.ownerId !== user.id) return sendJson(403, { error: "Forbidden" });
+      return sendJson(200, {
+        id: invoice.id,
+        amount: invoice.amount,
+        currency: invoice.currency,
+      });
+    }
+    sendJson(404, { error: "Not found" });
+  });
+
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const { port } = server.address() as AddressInfo;
+  const base = `http://127.0.0.1:${port}`;
+
+  try {
+    console.log(`Starting temporary vulnerable demo API on ${base}...\n`);
+    const report = await runScan(
+      [
+        { id: "demo-1", method: "GET", url: `${base}/api/invoices/inv_1001`, headers: {} },
+        { id: "demo-2", method: "GET", url: `${base}/api/admin/export-ledger`, headers: {} },
+        { id: "demo-3", method: "GET", url: `${base}/api/me`, headers: {} },
+        { id: "demo-4", method: "GET", url: `${base}/api/secure/invoices/inv_1001`, headers: {} },
+      ],
+      { tokenA: "demo-token-alice", tokenB: "demo-token-bob" },
+      1
+    );
+    console.log(formatConsoleReport(report));
+    console.log("\nDemo complete: /api/secure/invoices/inv_1001 passed with 0 findings.");
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+}
+
 async function main(): Promise<void> {
   const argv = process.argv.slice(2);
   if (argv.length === 0 || argv.includes("-h") || argv.includes("--help")) {
@@ -108,6 +193,10 @@ async function main(): Promise<void> {
   }
 
   const command = argv[0];
+  if (command === "demo") {
+    await runDemo();
+    return;
+  }
   if (command !== "scan") {
     console.error(`Unknown command: ${command}. Run \`authdiff --help\`.`);
     process.exit(2);

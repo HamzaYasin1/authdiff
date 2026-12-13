@@ -15,6 +15,7 @@
     "devsecops"
   ],
   "license": "MIT",
+  "author": "Hamza Yasin <https://github.com/HamzaYasin1>",
   "repository": {
     "type": "git",
     "url": "https://github.com/HamzaYasin1/authdiff.git"

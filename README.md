@@ -2,9 +2,9 @@
 
 **Zero-dependency behavioral BOLA/IDOR & auth-boundary differential scanner for APIs and `.har` captures.**
 
-![authdiff demo](./assets/demo.gif)
+![authdiff demo](https://raw.githubusercontent.com/HamzaYasin1/authdiff/main/assets/demo.gif)
 
-*10-second demo scanning the built-in vulnerable API server ([HD MP4](./assets/demo.mp4)).*
+*10-second demo scanning the built-in vulnerable API server ([HD MP4](https://github.com/HamzaYasin1/authdiff/blob/main/assets/demo.mp4)).*
 
 ---
 
@@ -28,6 +28,17 @@ One of the most common, high-impact bugs in modern web apps (OWASP API #1: **BOL
 | `AUTHDIFF-002` | `BOLA_IDOR` | Critical | Object-scoped URL (e.g. `/invoices/inv_1001`, `?orderId=42`) returns User A's data to User B. |
 | `AUTHDIFF-004` | `POSSIBLE_BOLA_IDOR` | High | Non-ID endpoint returns an identical response across distinct user identities. |
 | `AUTHDIFF-003` | `SENSITIVE_FIELD_EXPOSURE` | High | JSON response exposes sensitive keys (`passwordHash`, `apiKey`, `secret`, `refreshToken`, `privateKey`, `ssn`, `iban`, `cnic`, etc.). |
+
+### How does it compare?
+
+| Capability | Static Scanners (SAST) | Burp Suite + Autorize | `authdiff` |
+| :--- | :---: | :---: | :---: |
+| Tests live runtime authorization | No | Yes | **Yes** |
+| Zero proxy / JVM / GUI setup | Yes | No | **Yes (`npx authdiff`)** |
+| Replays Chrome DevTools `.har` directly | No | Manual | **Yes** |
+| Volatile-field JSON normalization (`timestamp`, `requestId`) | N/A | Manual rules | **Built-in** |
+| Machine-readable Markdown / JSON / SARIF | Yes | Limited | **Built-in** |
+| Runtime dependencies | Heavy | JVM + Extensions | **0** |
 
 ---
 
@@ -53,23 +64,19 @@ One of the most common, high-impact bugs in modern web apps (OWASP API #1: **BOL
 
 ## Quickstart
 
+### Try the Built-in Vulnerable Demo (Zero Setup)
+
+Run the self-contained demo—it starts a temporary local API with intentional BOLA/IDOR, Missing Auth, Sensitive Field Leak, and Secure routes, scans it, and prints the report:
+
 ```bash
-npm install
-npm run build
+npx authdiff demo
 ```
 
-### Try the Built-in Vulnerable Demo (30 seconds)
-
-Terminal 1 — start the local demo API server (contains intentional BOLA/IDOR, Missing Auth, Sensitive Field Leak, and Secure endpoints):
+Or install globally:
 
 ```bash
-npm run demo:server
-```
-
-Terminal 2 — scan it using the included `examples/sample.har`:
-
-```bash
-npm run demo:scan
+npm install -g authdiff
+authdiff demo
 ```
 
 ---
@@ -86,7 +93,7 @@ Best when you want to test an app quickly without writing a list of routes:
 4. Run `authdiff`:
 
 ```bash
-node dist/cli.js scan \
+npx authdiff scan \
   --har ./session-user-a.har \
   --token-a "$USER_A_TOKEN" \
   --token-b "$USER_B_TOKEN" \
@@ -105,7 +112,7 @@ node dist/cli.js scan \
 
 Best when you want a deterministic check against your most sensitive endpoints before every release:
 
-1. Create a manifest file (see [examples/authdiff.config.json](./examples/authdiff.config.json)):
+1. Create a manifest file (see [examples/authdiff.config.json](https://github.com/HamzaYasin1/authdiff/blob/main/examples/authdiff.config.json)):
 
 ```json
 {
@@ -121,11 +128,21 @@ Best when you want a deterministic check against your most sensitive endpoints b
 2. Run:
 
 ```bash
-node dist/cli.js scan \
+npx authdiff scan \
   --manifest ./authdiff.config.json \
   --token-a "$USER_A_TOKEN" \
   --token-b "$USER_B_TOKEN" \
   --format console
+```
+
+### Running from Source
+
+```bash
+git clone https://github.com/HamzaYasin1/authdiff.git
+cd authdiff
+npm install
+npm run build
+node dist/cli.js demo
 ```
 
 ---
@@ -155,4 +172,4 @@ node dist/cli.js scan \
 
 ## Responsible Use
 
-Only run `authdiff` against systems you own or have explicit written authorization to test. See [SECURITY.md](./SECURITY.md).
+Only run `authdiff` against systems you own or have explicit written authorization to test. See [SECURITY.md](https://github.com/HamzaYasin1/authdiff/blob/main/SECURITY.md).
