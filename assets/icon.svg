@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="authdiff icon">
+  <rect width="512" height="512" fill="#000000"/>
+  <!-- Left half: solid white shield (User A / Authorized Baseline) -->
+  <path d="M 242 96 L 128 134 C 122 136 118 142 118 149 L 118 266 C 118 338 166 392 242 422 Z" fill="#FFFFFF"/>
+  <!-- Right half: symmetric white outlined shield (Cross-User Diff) -->
+  <path d="M 281 111 L 383 145 L 383 266 C 383 329 342 379 281 407 Z" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round"/>
+  <!-- Differential bars inside right half -->
+  <rect x="303" y="210" width="54" height="18" rx="4" fill="#FFFFFF"/>
+  <rect x="303" y="250" width="36" height="18" rx="4" fill="#FFFFFF"/>
+</svg>

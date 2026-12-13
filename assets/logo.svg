@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="authdiff logo">
+  <rect width="1200" height="360" fill="#000000"/>
+  <!-- Centered split-shield mark + wordmark -->
+  <g transform="translate(192, 24) scale(0.61)">
+    <path d="M 242 96 L 128 134 C 122 136 118 142 118 149 L 118 266 C 118 338 166 392 242 422 Z" fill="#FFFFFF"/>
+    <path d="M 281 111 L 383 145 L 383 266 C 383 329 342 379 281 407 Z" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linejoin="round"/>
+    <rect x="303" y="210" width="54" height="18" rx="4" fill="#FFFFFF"/>
+    <rect x="303" y="250" width="36" height="18" rx="4" fill="#FFFFFF"/>
+  </g>
+  <text x="480" y="232" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="148" letter-spacing="-4">
+    <tspan font-weight="800">auth</tspan><tspan font-weight="300">diff</tspan>
+  </text>
+</svg>
