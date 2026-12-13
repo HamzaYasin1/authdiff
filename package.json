@@ -1,0 +1,55 @@
+{
+  "name": "authdiff",
+  "version": "0.1.0",
+  "description": "Zero-dependency behavioral BOLA/IDOR and auth-boundary differential scanner for APIs, HAR captures, and CI/CD.",
+  "keywords": [
+    "security",
+    "cybersecurity",
+    "idor",
+    "bola",
+    "owasp",
+    "api-security",
+    "har",
+    "appsec",
+    "sarif",
+    "devsecops"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HamzaYasin1/authdiff.git"
+  },
+  "homepage": "https://github.com/HamzaYasin1/authdiff#readme",
+  "bugs": {
+    "url": "https://github.com/HamzaYasin1/authdiff/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "authdiff": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "dev": "tsx src/cli.ts",
+    "typecheck": "tsc -p tsconfig.typecheck.json --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "prepublishOnly": "npm run clean && npm run typecheck && npm run build && npm test",
+    "demo:server": "node examples/vulnerable-demo-server.mjs",
+    "demo:scan": "tsx src/cli.ts scan --har examples/sample.har --token-a demo-token-alice --token-b demo-token-bob --format console"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

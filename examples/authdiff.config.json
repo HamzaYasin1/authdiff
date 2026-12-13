@@ -1,0 +1,9 @@
+{
+  "baseUrl": "http://127.0.0.1:4040",
+  "endpoints": [
+    { "method": "GET", "url": "/api/invoices/inv_1001" },
+    { "method": "GET", "url": "/api/admin/export-ledger" },
+    { "method": "GET", "url": "/api/me" },
+    { "method": "GET", "url": "/api/secure/invoices/inv_1001" }
+  ]
+}
