@@ -187,6 +187,12 @@ node dist/cli.js demo
 
 ---
 
+## More Open-Source Security Tools
+
+- **[slopvet](https://github.com/HamzaYasin1/slopvet)** — Zero-dependency security linter for slopsquatted npm/PyPI packages, poisoned `.cursorrules` / `CLAUDE.md` files, dangerous MCP configs, and VS Code `folderOpen` / fake-font backdoors (`npx slopvet demo`).
+
+---
+
 ## Responsible Use
 
 Only run `authdiff` against systems you own or have explicit written authorization to test. See [SECURITY.md](https://github.com/HamzaYasin1/authdiff/blob/main/SECURITY.md).
