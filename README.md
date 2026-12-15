@@ -14,6 +14,10 @@
   <a href="https://github.com/HamzaYasin1/authdiff/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT" /></a>
 </p>
 
+<p align="center">
+  <a href="https://www.producthunt.com/products/authdiff?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-authdiff" target="_blank" rel="noopener noreferrer"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1359506&amp;theme=dark&amp;t=1797270892929" alt="authdiff - Zero-dependency CLI to catch BOLA/IDOR from Chrome HAR files | Product Hunt" width="250" height="54" /></a>
+</p>
+
 ```bash
 # Try it right now against the built-in vulnerable API (zero setup):
 npx authdiff demo
