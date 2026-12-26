@@ -3,6 +3,5 @@ dist/
 coverage/
 *.log
 .DS_Store
-.env
-.env.*
 authdiff-report.*
+config.bat
